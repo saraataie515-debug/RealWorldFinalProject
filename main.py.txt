@@ -1,0 +1,76 @@
+# Water Intake Tracker
+# Daily Goal: 8 glasses
+
+goal = 8 
+app.waterCount = 0
+
+app.background=gradient('lightSkyBlue','white',start='top')
+
+# Title
+Label('Water Intake Tracker', 200, 30, size=22, bold=True)
+
+# Progress bar outline
+Rect(50, 80, 300, 30, fill=None, border='black')
+progressBar = Rect(50, 80, 1, 30, fill='dodgerBlue')
+
+
+# Information labels
+countLabel = Label('Glasses: 0/8', 200, 140, size=18)
+percentLabel=Label('0% Complete', 200, 170, size=18)
+remainingLabel = Label('8 glasses remaining', 200, 200, size=18)
+messageLabel= Label ('',200,235,size=18,bold=True,fill='green')
+
+# Decorative water droplets
+for x in range(60, 361, 60):
+    Circle(x,340,10,fill='lightBlue',border='blue')
+
+# Buttons
+addButton = Rect(35,270,100,40, fill='limeGreen')
+Label('+Water', 200, 290, size=16, bold=True)
+
+removeButton=Rect(150, 270, 100, 40, fill='tomato')
+Label('-Water', 200, 290, size=16, bold=True)
+
+resetButton = Rect(265, 270, 100, 40, fill='gold')
+Label('Reset', 315, 290, size=16, bold=True)
+
+def updateDisplay():
+    countLabel.value= 'Glasses' + str(app.waterCount) + '/' + str(goal)
+    
+    percent= int((app.waterCount/goal) * 100)
+    percentLabel.value= str(percent) + '% Complete'
+    
+    remaining=goal-app.waterCount
+    
+    if remaining > 0:
+        remainingLabel.value = str(remaining) + 'glasses remaining'
+    else:
+        remainingLabel.value='Goal Reached!'
+    
+    progressBar.width= int(max(1,(app.waterCount/goal) * 300))
+    
+    if app.waterCount >= goal:
+        messageLabel.value = "🎉 Hydration Goal Reached!"
+    else:
+        messageLabel.value=''
+        
+def onMousePress(mouseX,mouseY):
+    app.waterCount
+    
+    # Add Water Button
+    if (addButton.left<= mouseX <= addButton.right and addButton.top <= mouseY <= addButton.bottom):
+        
+        if app.waterCount < goal:
+            app.waterCount += 1
+            
+    # Remove Water Button 
+    elif (removeButton.left <= mouseX <= removeButton.right and removeButton.top <= mouseY <= removeButton.bottom):
+        
+        if app.waterCount > 0:
+            app.waterCount -=1
+            
+    # Reset Button
+    elif (resetButton.left <= mouseX <= resetButton.right and resetButton.top <= mouseY <= resetButton.bottom):
+        app.waterCount=0
+        
+    updateDisplay()
